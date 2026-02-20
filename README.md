@@ -1,55 +1,221 @@
-# Omnifood
-Omnifood is a responsive landing page project developed with HTML and CSS. It showcases the design and development skills learned throughout the course, emphasizing responsive design principles and modern web development techniques.
+# Omnifood — Лендинг страница
 
+Учебный проект лендинга для вымышленного сервиса доставки еды с ИИ-подбором блюд **Omnifood**. Реализован в пяти вариантах — от чистого HTML/CSS до современных фреймворков.
 
-# Omnifood Landing Page
+---
 
-Omnifood is a responsive landing page project developed as part of the "Build Responsive Real-World Websites with HTML and CSS" Udemy course. It showcases the design and development skills learned throughout the course, emphasizing responsive design principles and modern web development techniques.
+## О проекте
 
-## Table of Contents
+**Omnifood** — технологическая компания, которая решает проблему правильного питания с помощью ИИ. Сервис формирует персональный план питания на 365 дней в году и доставляет блюда от лучших поваров города.
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
+**Ключевые возможности сервиса:**
+- ИИ-подбор блюд под личные предпочтения и диету
+- Поддержка 9 видов диет (вегетарианская, веганская, кето, палео и др.)
+- Более 5000 рецептов в базе
+- Доставка в любое удобное время
+- Пауза подписки в любой момент с возвратом средств
 
-## Introduction
+---
 
-Omnifood is a fictional premium food delivery service that aims to attract potential customers through its visually appealing and user-friendly landing page. The page serves as an entry point for visitors to learn about Omnifood's offerings and encourages them to take action, such as signing up for a newsletter or exploring available meal options.
+## Структура проекта
 
-## Features
+```
+OmniFood-master-artemov/
+│
+├── index.html                  # Чистый HTML/CSS/JS — основная версия
+├── css/
+│   ├── general.css             # Дизайн-система (цвета, типографика, сетка)
+│   ├── style.css               # Стили компонентов
+│   └── queries.css             # Адаптивные медиазапросы
+├── js/
+│   └── script.js               # Мобильная навигация, скролл, IntersectionObserver
+├── img/                        # Все изображения проекта
+│
+├── omnifood-react/             # React 19 + Vite
+├── omnifood-vue/               # Vue 3 + Vite
+├── omnifood-angular/           # Angular 21
+└── omnifood-tailwind/          # Чистый HTML + Tailwind CSS v4
+```
 
-- **Responsive Design:** The landing page is optimized for various devices, including desktops, tablets, and smartphones, ensuring a consistent and visually appealing experience across all screen sizes.
-- **Engaging Content:** Omnifood's landing page features compelling visuals, concise copywriting, and persuasive call-to-action buttons to captivate visitors and encourage them to explore further.
-- **Subscription Form:** Visitors can sign up for Omnifood's newsletter by providing their email addresses through a simple and intuitive subscription form, enabling the company to build and nurture its customer base.
-- **Smooth Scroll Navigation:** The landing page incorporates smooth scroll navigation, allowing users to navigate seamlessly between different sections of the page for a more immersive browsing experience.
-- **Social Media Integration:** Omnifood integrates social media links to enable visitors to connect with the brand on various platforms, fostering engagement and brand awareness.
+---
 
-## Technologies Used
+## Варианты реализации
 
-Omnifood Landing Page is built using the following technologies:
+### 1. HTML + CSS + JS (корневая папка)
 
-- HTML5
-- CSS3
-- JavaScript
-- Responsive Design Principles
+Классическая реализация без фреймворков и сборщиков.
 
+**Стек:** HTML5, CSS3, Vanilla JS, Ionicons, Google Fonts (Rubik)
 
-## Usage
+**Запуск:** открыть `index.html` в браузере или через Live Server.
 
-- Visit the Omnifood Landing Page at  to experience the visually appealing design and engaging content.
-- Explore the various sections of the landing page, including subscription form, testimonials, and social media links.
-- Consider customizing the landing page to suit your specific business needs and branding requirements.
+**Особенности:**
+- Семантическая HTML-разметка
+- Собственная дизайн-система на CSS-переменных
+- Адаптивная вёрстка (breakpoints: 1344px, 1200px, 944px и ниже)
+- Sticky-навигация через `IntersectionObserver`
+- Плавный скролл по якорям
+- Мобильное меню (гамбургер)
+- PWA-манифест
+- Полифилл для flexbox gap в Safari
 
+---
 
-## Screenshots
+### 2. React (omnifood-react/)
 
-### Desktop
-![image](https://github.com/hemanthsaich/OmniFood/assets/91429511/1e072331-8ca0-4e70-a915-afc0fb2f878c)
+Реализация на React с использованием хуков.
 
-### Tablet
-![image](https://github.com/hemanthsaich/OmniFood/assets/91429511/b0c54fda-98db-454c-81a4-87e41656c225)
+**Стек:** React 19, Vite 7, ESLint
 
-### Phone
-![image](https://github.com/hemanthsaich/OmniFood/assets/91429511/54a00242-6c27-4b29-9525-dcedbddca2b5)
+**Запуск:**
+```bash
+cd omnifood-react
+npm install
+npm run dev
+```
+
+**Особенности:**
+- Единый компонент `App.jsx` с полной разметкой
+- Состояние через `useState` (мобильная навигация, sticky)
+- Sticky-навигация через `useEffect` + `IntersectionObserver`
+- `useRef` для ссылки на hero-секцию
+- Те же CSS-файлы, что в основной версии
+
+---
+
+### 3. Vue (omnifood-vue/)
+
+Реализация на Vue 3 с Composition API.
+
+**Стек:** Vue 3.5, Vite 7
+
+**Запуск:**
+```bash
+cd omnifood-vue
+npm install
+npm run dev
+```
+
+**Особенности:**
+- Единый компонент `App.vue` (template + script setup)
+- Реактивность через `ref` и `computed`
+- Sticky-навигация через `onMounted` + `IntersectionObserver`
+- Директивы `v-for`, `@click.prevent`, `:class`
+- Те же CSS-файлы, что в основной версии
+
+---
+
+### 4. Angular (omnifood-angular/)
+
+Реализация на Angular с standalone-компонентами.
+
+**Стек:** Angular 21, TypeScript 5.9
+
+**Запуск:**
+```bash
+cd omnifood-angular
+npm install
+npm start
+```
+
+**Особенности:**
+- Standalone-компонент `App` без NgModule
+- Сигналы (`signal()`) для реактивного состояния
+- `AfterViewInit` + `IntersectionObserver` для sticky-навигации
+- `@ViewChild` для ссылки на hero-секцию
+- `CUSTOM_ELEMENTS_SCHEMA` для поддержки Ionicons web-компонентов
+- `ViewEncapsulation.None` для глобального применения CSS
+
+---
+
+### 5. Tailwind CSS (omnifood-tailwind/)
+
+Реализация на чистом HTML с использованием Tailwind CSS v4 вместо авторских CSS-файлов.
+
+**Стек:** HTML5, Tailwind CSS v4, Ionicons, Vanilla JS
+
+**Запуск:**
+```bash
+cd omnifood-tailwind
+npm install
+npm run dev
+```
+
+**Особенности:**
+- Утилитарные классы Tailwind вместо кастомного CSS
+- Кастомная тема (`@theme`) с цветами и отступами проекта
+- Тот же JS-файл, что в основной версии
+- Адаптивность через префиксы `sm:`, `md:`, `lg:`, `xl:`
+
+---
+
+## Секции лендинга
+
+| # | Секция | Описание |
+|---|--------|----------|
+| 1 | **Header** | Логотип + навигация + кнопка мобильного меню |
+| 2 | **Hero** | Главный заголовок, CTA-кнопки, социальное доказательство |
+| 3 | **Featured** | Логотипы СМИ (TechCrunch, Forbes, NYT и др.) |
+| 4 | **How it works** | 3 шага с экранами приложения |
+| 5 | **Meals** | Карточки блюд + список поддерживаемых диет |
+| 6 | **Testimonials** | Отзывы 4 клиентов + фотогалерея блюд |
+| 7 | **Pricing** | 2 тарифа + 4 преимущества подписки |
+| 8 | **CTA** | Форма регистрации с первым бесплатным обедом |
+| 9 | **Footer** | Контакты, соцсети, навигационные ссылки |
+
+---
+
+## Дизайн-система
+
+**Цвета:**
+
+| Роль | HEX |
+|------|-----|
+| Основной (оранжевый) | `#e67e22` |
+| Тёмный оттенок | `#cf711f` |
+| Светлый фон | `#fdf2e9` |
+| Текст (основной) | `#333` |
+| Текст (вторичный) | `#555` |
+
+**Типографика:** Rubik (400 / 500 / 600 / 700) — Google Fonts
+
+**Сетка:** CSS Grid, контейнер 120rem (1200px), колонки 2 / 3 / 4
+
+**Отступы:** 2, 4, 8, 12, 16, 24, 32, 48, 64, 80, 96, 128 px
+
+---
+
+## Учебные материалы (УП 09.01)
+
+Папка содержит методические материалы — 5 дней последовательного построения лендинга:
+
+| День | Тема |
+|------|------|
+| День 1 | Hero-секция и Header — лицо проекта |
+| День 2 | Секция «Нас рекомендуют» и «Как это работает» |
+| День 3 | Секция «Блюда» и поддерживаемые диеты |
+| День 4 | Отзывы клиентов и фотогалерея |
+| День 5 | Цены, CTA-форма и Footer |
+
+---
+
+## Технологии
+
+- **HTML5** — семантическая разметка
+- **CSS3** — Grid, Flexbox, медиазапросы, кастомные свойства
+- **JavaScript (ES6+)** — IntersectionObserver, плавный скролл
+- **React 19** — хуки, JSX
+- **Vue 3** — Composition API, `<script setup>`
+- **Angular 21** — standalone-компоненты, сигналы, TypeScript
+- **Tailwind CSS v4** — utility-first CSS
+- **Vite 7** — сборщик для React, Vue и Tailwind версий
+- **Ionicons** — иконки (веб-компоненты)
+- **Google Fonts** — шрифт Rubik
+
+---
+
+## Автор
+
+Студент 3 курса группы ИВ-234 Иванов Илья
+
+Проект выполнен в рамках учебного плана (УП 09.01).
